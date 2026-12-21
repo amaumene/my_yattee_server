@@ -11,23 +11,23 @@ on:
   push:
     branches: [ "main" ]
     # Publish semver tags as releases.
-  #  tags: [ 'v*.*.*' ]
+    #  tags: [ 'v*.*.*' ]
   pull_request:
     branches: [ "main" ]
 
-env:
-  # Use docker.io for Docker Hub if empty
-  REGISTRY: ghcr.io
-  # github.repository as <account>/<repo>
+  env:
+    # Use docker.io for Docker Hub if empty
+    REGISTRY: ghcr.io
+    # github.repository as <account>/<repo>
   IMAGE_NAME: ${{ github.repository }}
 
 
-jobs:
-#  call-my-containers-publish:
-#    uses: amaumene/my_containers/.github/workflows/build-apko-melange.yaml@main
+  jobs:
+    #  call-my-containers-publish:
+    #    uses: amaumene/my_containers/.github/workflows/build-apko-melange.yaml@main
 
-  deploy:
-    name: Deploy app
+    deploy:
+      name: Deploy app
     runs-on: ubuntu-latest
     steps:
       # This step checks out a copy of your repository.
