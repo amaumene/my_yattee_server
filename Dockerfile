@@ -69,6 +69,9 @@ RUN BGPOT_VERSION="$(cat /opt/bgutil-pot-provider/VERSION)" \
     && rm /tmp/requirements.txt \
     && mkdir -p /downloads /app/data
 
+# Precompile application bytecode so each cold start does not compile Python sources.
+RUN python -m compileall -q -j 0 --invalidation-mode unchecked-hash /app
+
 ARG GIT_VERSION=""
 ENV GIT_VERSION=${GIT_VERSION}
 

@@ -21,13 +21,20 @@ primary_region = 'nrt'
 [http_service]
   internal_port = 8085
   force_https = true
-  auto_stop_machines = 'off'
+  auto_stop_machines = 'suspend'
   auto_start_machines = true
   min_machines_running = 0
   processes = ['app']
 
+[[http_service.checks]]
+  grace_period = "10s"
+  interval = "30s"
+  timeout = "5s"
+  method = "GET"
+  path = "/health"
+
 [[vm]]
-  memory = '768mb'
+  memory = '1gb'
   cpu_kind = 'shared'
   cpus = 1
 
