@@ -42,9 +42,6 @@ RUN git clone --depth 1 --branch main https://github.com/yattee/yattee-server.gi
 WORKDIR /app
 RUN npm ci --omit=dev --no-audit --no-fund && rm -rf node_modules
 
-# Latest Deno binary for yt-dlp JS challenge solving.
-FROM denoland/deno:bin AS deno-bin
-
 FROM python:slim
 
 WORKDIR /app
@@ -53,9 +50,12 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends ffmpeg ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=deno-bin /deno /usr/local/bin/deno
 COPY --from=pot-builder /opt/bgutil-pot-provider /opt/bgutil-pot-provider
 COPY --from=app-src /app /app
+
+# Use the bundled Node binary as yt-dlp's JavaScript runtime for YouTube challenges.
+RUN ln -sf /opt/bgutil-pot-provider/bin/node /usr/local/bin/node \
+    && printf '%s\n' '--js-runtimes node:/usr/local/bin/node' > /etc/yt-dlp.conf
 
 # Install runtime Python dependencies: drop test/lint packages, match the
 # detected bgutil release, and keep HTTPX SOCKS support for YT_EGRESS_PROXY.
