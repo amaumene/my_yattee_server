@@ -8,12 +8,12 @@ primary_region = 'nrt'
 
 [build]
 
-#[[mounts]]
-#  source = "data"
-#  destination = "/app/data"
-#  auto_extend_size_threshold = 80
-#  auto_extend_size_increment = "1GB"
-#  auto_extend_size_limit = "5GB"
+[[mounts]]
+  source = "yattee_server"
+  destination = "/app/data"
+  auto_extend_size_threshold = 80
+  auto_extend_size_increment = "1GB"
+  auto_extend_size_limit = "5GB"
 
 [deploy]
   strategy = "immediate"
@@ -34,7 +34,7 @@ primary_region = 'nrt'
   path = "/health"
 
 [[vm]]
-  memory = '512mb'
+  memory = '1gb'
   cpu_kind = 'shared'
   cpus = 1
 
